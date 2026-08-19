@@ -6,14 +6,14 @@
         id="price_dynamic_filter_template_product_product"
         inherit_id="website_sale.price_dynamic_filter_template_product_product"
     >
-        <xpath expr="//span[hasclass('fw-bold')]" position="before">
+        <xpath expr="//span[@name='product_price']" position="before">
             <div
                 id="website_hide_price"
                 t-if="website.website_show_price and not data.get('website_hide_price')"
             />
         </xpath>
         <xpath expr="//div[@id='website_hide_price']" position="inside">
-            <xpath expr="//span[hasclass('fw-bold')]" position="move" />
+            <xpath expr="//span[@name='product_price']" position="move" />
             <xpath expr="//del" position="move" />
         </xpath>
     </template>
